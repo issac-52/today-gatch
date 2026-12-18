@@ -1,7 +1,6 @@
 import { useState } from 'react'
 import { NpcDialog } from '../components/NpcDialog'
-import { PixelSprite } from '../components/pixel/PixelSprite'
-import { MUDANG_FRAMES } from '../components/pixel/sprites'
+import { MudangSprite } from '../components/MudangSprite'
 import { sfx } from '../services/sfx'
 import { useUserStore } from '../store/userStore'
 
@@ -41,7 +40,7 @@ export function Onboarding() {
 
       <div className="my-6 flex justify-center">
         <div className="anim-bob">
-          <PixelSprite sprite={MUDANG_FRAMES[0]} scale={5} title="꼬마 도사" />
+          <MudangSprite playing fps={6} scale={3} />
         </div>
       </div>
 

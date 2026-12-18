@@ -19,13 +19,24 @@
 
 ## 구조
 ```
+api/             # Vercel 함수 (Claude 호출). _shared.ts는 라우트 아님
+  saju.ts        # GET /api/saju  — 사주 풀이 (CDN 30일 캐시)
+  daily.ts       # GET /api/daily — 오늘의 운세 문장 (CDN 2일 캐시)
 src/
-  lib/fortune/   # 순수 로직. React/DOM 의존 금지 → Expo로 그대로 옮길 코드
-  store/         # Zustand 스토어
-  hooks/         # React 훅
-  components/    # 재사용 UI
-  pages/         # 화면 (Onboarding, Home)
+  lib/fortune/   # 순수 로직: 점수·판정·별점·굿 부스트. React/DOM 의존 금지
+  lib/saju/      # 순수 로직: 간이 사주팔자(년·월·일·시주, 오행)
+  services/      # API 호출 + localStorage 캐시 + 로컬 fallback 풀이, 효과음
+  store/         # Zustand (userStore: 프로필, gameStore: 뽑기·굿 진행)
+  components/    # 도트 UI (NpcDialog, Stars, SlotChart, MudangSprite, pixel/)
+  pages/         # Onboarding, MainScreen(탭), TodayTab, SajuTab, GutTab
+public/sprites/  # Pixellab으로 만든 무당 스프라이트 시트 (56×61, 10프레임: 0~8 춤, 9 대기)
 ```
+
+## Claude API
+- 환경변수: `ANTHROPIC_API_KEY`(필수), `ANTHROPIC_MODEL`(선택, 기본 `claude-haiku-4-5`) — Vercel 프로젝트 환경변수에 설정
+- 서버가 사주 글자·점수·별점을 직접 다시 계산하고, Claude에는 그 값을 주고 문장만 받는다
+- 응답 검증 실패/키 없음/오류 시 클라이언트가 `services/fallbackReadings.ts`로 대체
+- `lib/*` 내부 import는 `.js` 확장자 필수 (Vercel Node ESM 런타임에서 그대로 실행되기 때문)
 
 ## 핵심 규칙
 1. **숫자는 코드가, 문장은 LLM이.** 점수·시간·판정은 `lib/fortune`의 결정론적 계산으로만 만든다.

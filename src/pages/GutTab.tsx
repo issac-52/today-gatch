@@ -43,19 +43,12 @@ export function GutTab({ profile, onDone }: { profile: UserProfile; onDone: () =
     return () => window.clearInterval(id)
   }, [ritualDone, success, gauge])
 
-  // 굿 완료 후에도 무당은 계속 신나게
-  useEffect(() => {
-    if (!ritualDone && !success) return
-    const id = window.setInterval(() => setFrame((f) => 1 - f), 380)
-    return () => window.clearInterval(id)
-  }, [ritualDone, success])
-
   const tap = () => {
     if (ritualDone || success) return
     const tapNo = ++idRef.current
     if (tapNo % 3 === 0) sfx.bell()
     else sfx.drum()
-    setFrame((f) => 1 - f)
+    setFrame((f) => f + 1)
 
     const newPapers = Array.from({ length: 3 }, (_, i) => ({
       id: tapNo * 10 + i,
@@ -119,15 +112,15 @@ export function GutTab({ profile, onDone }: { profile: UserProfile; onDone: () =
           </div>
         ))}
 
-        <div className={`relative z-10 ${done ? 'anim-bob' : ''}`}>
-          <MudangSprite frame={frame} scale={7} />
+        <div className={`relative z-10 ${!started && !done ? 'anim-bob' : ''}`}>
+          <MudangSprite frame={frame} playing={done} idle={!started && !done} scale={4} />
         </div>
 
         {/* 흩날리는 종이 */}
         {papers.map((p) => (
           <span
             key={p.id}
-            className="anim-paper pointer-events-none absolute bottom-40 left-[58%] z-20 h-3 w-1.5 bg-white"
+            className="anim-paper pointer-events-none absolute bottom-44 left-[40%] z-20 h-3 w-1.5 bg-white"
             style={{ '--dx': `${p.dx}px`, '--dy': `${p.dy}px`, '--rot': `${p.rot}deg` } as React.CSSProperties}
             onAnimationEnd={() => setPapers((ps) => ps.filter((x) => x.id !== p.id))}
           />

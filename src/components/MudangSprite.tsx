@@ -1,25 +1,53 @@
-import { PixelSprite } from './pixel/PixelSprite'
-import { MUDANG_FRAMES } from './pixel/sprites'
+import { useEffect, useState } from 'react'
+const sheetUrl = '/sprites/mudang-sheet.png'
 
 /**
- * 굿하는 무당 스프라이트.
- * public/sprites/mudang-0.png, mudang-1.png 가 있으면 그 이미지(Pixellab 생성본)를 쓰고,
- * 없으면 코드로 그린 기본 도트를 쓴다.
+ * Pixellab으로 만든 꼬마 무당 스프라이트 시트 (public/sprites/mudang-sheet.png)
+ * - 프레임 0~8: 신장대를 흔드는 굿 춤 애니메이션
+ * - 프레임 9: 기본(대기) 포즈
  */
-const HAS_IMAGE_SPRITES = import.meta.env.VITE_MUDANG_IMAGES === '1'
+const FRAME_W = 56
+const FRAME_H = 61
+const DANCE_FRAMES = 9
+const IDLE_FRAME = 9
+const TOTAL_FRAMES = 10
 
-export function MudangSprite({ frame, scale = 6 }: { frame: number; scale?: number }) {
-  if (HAS_IMAGE_SPRITES) {
-    return (
-      <img
-        src={`/sprites/mudang-${frame % 2}.png`}
-        alt="굿하는 꼬마 무당"
-        width={32 * scale}
-        height={32 * scale}
-        className="pixelated"
-        draggable={false}
-      />
-    )
-  }
-  return <PixelSprite sprite={MUDANG_FRAMES[frame % 2]} scale={scale} title="굿하는 꼬마 무당" />
+interface Props {
+  /** 수동으로 프레임 지정 (연타할 때마다 한 칸씩) */
+  frame?: number
+  /** true면 스스로 춤 애니메이션 재생 */
+  playing?: boolean
+  /** 춤 대신 대기 포즈 */
+  idle?: boolean
+  scale?: number
+  fps?: number
+}
+
+export function MudangSprite({ frame, playing = false, idle = false, scale = 4, fps = 9 }: Props) {
+  const [auto, setAuto] = useState(0)
+
+  useEffect(() => {
+    if (!playing) return
+    const id = window.setInterval(() => setAuto((f) => (f + 1) % DANCE_FRAMES), 1000 / fps)
+    return () => window.clearInterval(id)
+  }, [playing, fps])
+
+  const index = idle ? IDLE_FRAME : playing ? auto : (frame ?? 0) % DANCE_FRAMES
+
+  return (
+    <div
+      role="img"
+      aria-label="굿하는 꼬마 무당"
+      className="pixelated"
+      style={{
+        width: FRAME_W * scale,
+        height: FRAME_H * scale,
+        backgroundImage: `url(${sheetUrl})`,
+        backgroundRepeat: 'no-repeat',
+        backgroundSize: `${FRAME_W * TOTAL_FRAMES * scale}px ${FRAME_H * scale}px`,
+        backgroundPosition: `-${index * FRAME_W * scale}px 0`,
+        imageRendering: 'pixelated',
+      }}
+    />
+  )
 }
