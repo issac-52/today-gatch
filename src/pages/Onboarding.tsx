@@ -40,7 +40,7 @@ export function Onboarding() {
 
       <div className="my-6 flex justify-center">
         <div className="anim-bob">
-          <MudangSprite playing fps={6} scale={3} />
+          <MudangSprite playing fps={6} scale={2} />
         </div>
       </div>
 

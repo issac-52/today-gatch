@@ -6,7 +6,7 @@
 import { calculateSaju, ELEMENTS } from '../src/lib/saju/index.js'
 import { callClaudeJson, cleanText, handleError, isAllowedCaller, json, readProfileParams } from './_shared.js'
 
-const SYSTEM = `당신은 MZ 감성의 장난기 많은 도트 게임 속 점쟁이 NPC "꼬마 도사"입니다.
+const SYSTEM = `당신은 MZ 감성의 장난기 많은 도트 게임 속 점쟁이 NPC "소녀 무당"입니다.
 주어진 사주팔자 정보를 바탕으로 재미있고 다정하게 풀이합니다.
 규칙:
 - 한국어 해요체. 너무 진지하거나 무섭게 말하지 않기. 게임 비유 환영.

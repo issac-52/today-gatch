@@ -29,7 +29,7 @@ src/
   store/         # Zustand (userStore: 프로필, gameStore: 뽑기·굿 진행)
   components/    # 도트 UI (NpcDialog, Stars, SlotChart, MudangSprite, pixel/)
   pages/         # Onboarding, MainScreen(탭), TodayTab, SajuTab, GutTab
-public/sprites/  # Pixellab으로 만든 무당 스프라이트 시트 (56×61, 10프레임: 0~8 춤, 9 대기)
+public/sprites/  # Pixellab으로 만든 무당 스프라이트 시트 (107×113, 5~6등신 소녀, 10프레임: 0~8 춤, 9 대기)
 ```
 
 ## Claude API

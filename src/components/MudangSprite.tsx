@@ -2,12 +2,12 @@ import { useEffect, useState } from 'react'
 const sheetUrl = '/sprites/mudang-sheet.png'
 
 /**
- * Pixellab으로 만든 꼬마 무당 스프라이트 시트 (public/sprites/mudang-sheet.png)
+ * Pixellab으로 만든 소녀 무당 스프라이트 시트 (public/sprites/mudang-sheet.png)
  * - 프레임 0~8: 신장대를 흔드는 굿 춤 애니메이션
  * - 프레임 9: 기본(대기) 포즈
  */
-const FRAME_W = 56
-const FRAME_H = 61
+const FRAME_W = 107
+const FRAME_H = 113
 const DANCE_FRAMES = 9
 const IDLE_FRAME = 9
 const TOTAL_FRAMES = 10
@@ -23,7 +23,7 @@ interface Props {
   fps?: number
 }
 
-export function MudangSprite({ frame, playing = false, idle = false, scale = 4, fps = 9 }: Props) {
+export function MudangSprite({ frame, playing = false, idle = false, scale = 2, fps = 9 }: Props) {
   const [auto, setAuto] = useState(0)
 
   useEffect(() => {
@@ -37,7 +37,7 @@ export function MudangSprite({ frame, playing = false, idle = false, scale = 4, 
   return (
     <div
       role="img"
-      aria-label="굿하는 꼬마 무당"
+      aria-label="굿하는 소녀 무당"
       className="pixelated"
       style={{
         width: FRAME_W * scale,

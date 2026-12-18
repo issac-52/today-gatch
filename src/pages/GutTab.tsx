@@ -86,7 +86,7 @@ export function GutTab({ profile, onDone }: { profile: UserProfile; onDone: () =
 
   return (
     <div className="space-y-5 pt-3">
-      <NpcDialog speaker="꼬마 무당" text={message} key={done ? 'done' : started ? 'go' : 'idle'} />
+      <NpcDialog speaker="소녀 무당" text={message} key={done ? 'done' : started ? 'go' : 'idle'} />
 
       {/* 무대 */}
       <section
@@ -113,7 +113,7 @@ export function GutTab({ profile, onDone }: { profile: UserProfile; onDone: () =
         ))}
 
         <div className={`relative z-10 ${!started && !done ? 'anim-bob' : ''}`}>
-          <MudangSprite frame={frame} playing={done} idle={!started && !done} scale={4} />
+          <MudangSprite frame={frame} playing={done} idle={!started && !done} scale={2} />
         </div>
 
         {/* 흩날리는 종이 */}

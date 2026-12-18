@@ -28,7 +28,7 @@ interface Props {
 }
 
 /** RPG 대화창 */
-export function NpcDialog({ speaker = '꼬마 도사', text, loading, loadingText = '별의 흐름을 읽는 중', portrait, typing = true }: Props) {
+export function NpcDialog({ speaker = '소녀 무당', text, loading, loadingText = '별의 흐름을 읽는 중', portrait, typing = true }: Props) {
   const { shown, done } = useTypewriter(loading || !typing ? '' : text)
   const body = loading ? null : typing ? shown : text
 
