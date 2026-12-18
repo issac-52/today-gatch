@@ -1,4 +1,4 @@
-import type { Verdict } from './types'
+import type { Verdict } from './types.js'
 
 /**
  * LLM 연동 전/실패 시 사용하는 로컬 운세 문구 (FORTUNE_SPEC §5.5)

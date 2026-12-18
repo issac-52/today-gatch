@@ -5,10 +5,10 @@
  * ⚠️ RNG 호출 순서를 바꾸면 모든 유저의 결과가 바뀐다.
  *    로직을 바꿀 땐 ALGORITHM_VERSION 을 올릴 것.
  */
-import { createRng } from './seededRandom'
-import { formatMinutes } from './fortuneDate'
-import { FALLBACK_TEXTS, FALLBACK_TIPS } from './fallbackTexts'
-import type { Fortune, FortuneInput, SlotId, TimeSlot, Verdict } from './types'
+import { createRng } from './seededRandom.js'
+import { formatMinutes } from './fortuneDate.js'
+import { FALLBACK_TEXTS, FALLBACK_TIPS } from './fallbackTexts.js'
+import type { Fortune, FortuneInput, SlotId, TimeSlot, Verdict } from './types.js'
 
 export const ALGORITHM_VERSION = 1
 
@@ -62,7 +62,18 @@ export function calculateFortune(input: FortuneInput): Fortune {
 
   const verdict = getVerdict(best.score)
 
-  // 5) 문구 선택은 별도 RNG — 점수 수열에 영향 주지 않도록
+  // 5) 카테고리 별점 / 굿 부스트 — 별도 RNG (점수 수열 불변)
+  const catRng = createRng(`${seed}|luck`)
+  const stars = () => 1 + Math.floor(catRng() * 5)
+  const luck = {
+    total: clamp(Math.ceil(best.score / 19), 1, 5),
+    money: stars(),
+    love: stars(),
+    work: stars(),
+  }
+  const ritualBoost = 5 + Math.floor(createRng(`${seed}|gut`)() * 6) // 5~10
+
+  // 6) 문구 선택은 별도 RNG — 점수 수열에 영향 주지 않도록
   const textRng = createRng(`${seed}|text`)
   const texts = FALLBACK_TEXTS[verdict]
   const tips = FALLBACK_TIPS[verdict]
@@ -76,7 +87,9 @@ export function calculateFortune(input: FortuneInput): Fortune {
     bestTime: formatMinutes(bestMinutes),
     bestScore: best.score,
     verdict,
-    text: texts[Math.floor(textRng() * texts.length)],
+    luck,
+    ritualBoost,
+    text:texts[Math.floor(textRng() * texts.length)],
     tip: tips[Math.floor(textRng() * tips.length)],
     source: 'local',
   }

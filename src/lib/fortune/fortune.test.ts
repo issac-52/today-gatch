@@ -7,7 +7,7 @@ import {
   fortuneMinutesToDate,
   MAX_SCORE,
   MIN_SCORE,
-} from './index'
+} from './index.js'
 
 const base = { birthdate: '1995-03-14', birthtime: null, fortuneDate: '2026-12-18' }
 
@@ -59,6 +59,18 @@ describe('calculateFortune', () => {
     expect(getVerdict(69)).toBe('SOSO')
     expect(getVerdict(45)).toBe('SOSO')
     expect(getVerdict(44)).toBe('SKIP')
+  })
+
+  it('별점은 1~5, 굿 부스트는 5~10', () => {
+    for (let i = 0; i < 500; i++) {
+      const f = calculateFortune({ ...base, birthdate: randomBirthdate(i) })
+      for (const v of Object.values(f.luck)) {
+        expect(v).toBeGreaterThanOrEqual(1)
+        expect(v).toBeLessThanOrEqual(5)
+      }
+      expect(f.ritualBoost).toBeGreaterThanOrEqual(5)
+      expect(f.ritualBoost).toBeLessThanOrEqual(10)
+    }
   })
 
   it('출생시간을 넣으면 결과가 바뀐다', () => {

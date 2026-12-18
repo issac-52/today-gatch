@@ -1,16 +1,23 @@
 @import 'tailwindcss';
 
 @theme {
-  --color-gold: #c8a94b;
-  --color-violet: #6b2d5c;
-  --color-night: #0f0e17;
-  --color-surface: #1f1d2e;
-  --color-ink: #f5f4f8;
-  --color-ink-dim: #b4b1c4;
-  --color-ink-faint: #7d7a8f;
+  --color-gold: #ffcf4a;
+  --color-gold-deep: #c8902a;
+  --color-violet: #7b3fa8;
+  --color-plum: #4a2363;
+  --color-night: #120d1f;
+  --color-surface: #221a38;
+  --color-surface-2: #2e2449;
+  --color-line: #0a0712;
+  --color-ink: #fff6e5;
+  --color-ink-dim: #c9bfe0;
+  --color-ink-faint: #8a80a8;
   --color-coral: #ff6b6b;
-  --color-lucky: #4ecdc4;
+  --color-lucky: #4ee6c8;
+  --color-sky: #5ab8ff;
   --font-sans: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --font-pixel: Galmuri11, 'Galmuri11', monospace;
+  --font-pixel-big: Galmuri14, 'Galmuri14', monospace;
 }
 
 html {
@@ -19,24 +26,215 @@ html {
 
 body {
   margin: 0;
-  background:
-    radial-gradient(ellipse 80% 50% at 50% -10%, rgb(107 45 92 / 0.35), transparent),
-    var(--color-night);
-  background-attachment: fixed;
   color: var(--color-ink);
+  font-family: var(--font-pixel);
+  -webkit-font-smoothing: none;
+  -webkit-tap-highlight-color: transparent;
+  background-color: var(--color-night);
+  /* 도트 밤하늘 */
+  background-image:
+    radial-gradient(2px 2px at 20px 30px, #fff8 50%, transparent 51%),
+    radial-gradient(2px 2px at 140px 80px, #ffcf4a99 50%, transparent 51%),
+    radial-gradient(2px 2px at 90px 160px, #fff6 50%, transparent 51%),
+    radial-gradient(2px 2px at 220px 120px, #fff5 50%, transparent 51%),
+    radial-gradient(2px 2px at 260px 20px, #4ee6c899 50%, transparent 51%),
+    linear-gradient(180deg, #2a1640 0%, #120d1f 55%);
+  background-size: 300px 220px, 300px 220px, 300px 220px, 300px 220px, 300px 220px, 100% 100%;
+  background-attachment: fixed;
+}
+
+.font-body {
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
-  -webkit-tap-highlight-color: transparent;
+}
+
+.pixelated {
+  image-rendering: pixelated;
 }
 
 @layer components {
-  .field {
-    @apply w-full rounded-2xl border border-white/10 bg-surface px-4 py-4 text-lg text-ink outline-none transition placeholder:text-ink-faint focus:border-gold/70;
+  /* 계단형 도트 테두리 박스 */
+  .px-box {
+    --px-c: var(--color-line);
+    --px-bg: var(--color-surface);
+    position: relative;
+    background: var(--px-bg);
+    box-shadow:
+      0 -4px 0 0 var(--px-c),
+      0 4px 0 0 var(--px-c),
+      -4px 0 0 0 var(--px-c),
+      4px 0 0 0 var(--px-c),
+      inset 0 4px 0 0 rgb(255 255 255 / 0.08),
+      inset 0 -4px 0 0 rgb(0 0 0 / 0.25),
+      0 12px 0 0 rgb(0 0 0 / 0.35);
+    margin: 4px;
   }
-  .btn-primary {
-    @apply rounded-2xl bg-gold px-5 py-4 font-bold text-night transition active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-30;
+
+  .px-btn {
+    --btn-bg: var(--color-gold);
+    --btn-fg: #2a1640;
+    --btn-shadow: var(--color-gold-deep);
+    font-family: var(--font-pixel);
+    font-weight: 700;
+    position: relative;
+    color: var(--btn-fg);
+    background: var(--btn-bg);
+    padding: 14px 18px 18px;
+    margin: 4px;
+    box-shadow:
+      0 -4px 0 0 var(--color-line),
+      0 4px 0 0 var(--color-line),
+      -4px 0 0 0 var(--color-line),
+      4px 0 0 0 var(--color-line),
+      inset 0 -6px 0 0 var(--btn-shadow),
+      inset 0 4px 0 0 rgb(255 255 255 / 0.35);
+    transition: transform 60ms steps(2);
   }
-  .btn-ghost {
-    @apply rounded-2xl border border-white/10 bg-surface px-5 py-4 font-semibold text-ink transition active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60;
+  .px-btn:active:not(:disabled) {
+    transform: translateY(3px);
+    box-shadow:
+      0 -4px 0 0 var(--color-line),
+      0 4px 0 0 var(--color-line),
+      -4px 0 0 0 var(--color-line),
+      4px 0 0 0 var(--color-line),
+      inset 0 -2px 0 0 var(--btn-shadow),
+      inset 0 4px 0 0 rgb(255 255 255 / 0.2);
+  }
+  .px-btn:disabled {
+    filter: grayscale(0.9) brightness(0.6);
+    cursor: not-allowed;
+  }
+  .px-btn-ghost {
+    --btn-bg: var(--color-surface-2);
+    --btn-fg: var(--color-ink);
+    --btn-shadow: #1a1430;
+  }
+  .px-btn-red {
+    --btn-bg: #ff5a6e;
+    --btn-fg: #fff;
+    --btn-shadow: #b8304a;
+  }
+
+  .px-field {
+    font-family: var(--font-pixel);
+    width: 100%;
+    background: #0e0a19;
+    color: var(--color-ink);
+    padding: 14px 14px;
+    font-size: 18px;
+    outline: none;
+    margin: 4px 0;
+    box-shadow:
+      0 -4px 0 0 var(--color-line),
+      0 4px 0 0 var(--color-line),
+      -4px 0 0 0 var(--color-line),
+      4px 0 0 0 var(--color-line),
+      inset 0 4px 0 0 rgb(0 0 0 / 0.5);
+  }
+  .px-field:focus {
+    box-shadow:
+      0 -4px 0 0 var(--color-gold),
+      0 4px 0 0 var(--color-gold),
+      -4px 0 0 0 var(--color-gold),
+      4px 0 0 0 var(--color-gold),
+      inset 0 4px 0 0 rgb(0 0 0 / 0.5);
+  }
+
+  .px-chip {
+    display: inline-block;
+    padding: 2px 8px;
+    font-size: 12px;
+    background: var(--color-line);
+    box-shadow:
+      0 -2px 0 0 var(--color-line),
+      0 2px 0 0 var(--color-line),
+      -2px 0 0 0 var(--color-line),
+      2px 0 0 0 var(--color-line);
+  }
+
+  .seg-bar {
+    background-image: repeating-linear-gradient(0deg, transparent 0 6px, rgb(0 0 0 / 0.35) 6px 8px);
+  }
+}
+
+/* ===== 애니메이션 ===== */
+@keyframes px-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+.anim-bob { animation: px-bob 1.2s steps(2) infinite; }
+
+@keyframes px-shake {
+  0%, 100% { transform: translate(0, 0) rotate(0); }
+  20% { transform: translate(-6px, 2px) rotate(-3deg); }
+  40% { transform: translate(6px, -2px) rotate(3deg); }
+  60% { transform: translate(-4px, 0) rotate(-2deg); }
+  80% { transform: translate(4px, 2px) rotate(2deg); }
+}
+.anim-shake { animation: px-shake 0.25s steps(4) infinite; }
+
+@keyframes px-blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+.anim-blink { animation: px-blink 1s steps(1) infinite; }
+
+@keyframes px-pop-in {
+  0% { transform: scale(0.2) rotate(-8deg); opacity: 0; }
+  60% { transform: scale(1.12) rotate(2deg); opacity: 1; }
+  100% { transform: scale(1) rotate(0); }
+}
+.anim-pop-in { animation: px-pop-in 0.55s steps(6) both; }
+
+@keyframes px-rise {
+  0% { transform: translateY(24px); opacity: 0; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+.anim-rise { animation: px-rise 0.4s steps(4) both; }
+
+@keyframes px-flash {
+  0% { opacity: 0; }
+  20% { opacity: 1; }
+  100% { opacity: 0; }
+}
+.anim-flash { animation: px-flash 0.7s ease-out both; }
+
+@keyframes capsule-drop {
+  0% { transform: translateY(-40px) scale(0.6); opacity: 0; }
+  40% { transform: translateY(10px) scale(1); opacity: 1; }
+  55% { transform: translateY(-6px); }
+  70% { transform: translateY(4px); }
+  100% { transform: translateY(0); }
+}
+.anim-capsule-drop { animation: capsule-drop 0.8s steps(8) both; }
+
+@keyframes rainbow-border {
+  0% { filter: hue-rotate(0deg); }
+  100% { filter: hue-rotate(360deg); }
+}
+.anim-rainbow { animation: rainbow-border 3s linear infinite; }
+
+@keyframes paper-fly {
+  0% { transform: translate(0, 0) rotate(0); opacity: 1; }
+  100% { transform: translate(var(--dx), var(--dy)) rotate(var(--rot)); opacity: 0; }
+}
+.anim-paper { animation: paper-fly 0.9s ease-out forwards; }
+
+@keyframes float-up {
+  0% { transform: translateY(0); opacity: 1; }
+  100% { transform: translateY(-48px); opacity: 0; }
+}
+.anim-float-up { animation: float-up 0.8s steps(8) forwards; }
+
+@keyframes sparkle {
+  0%, 100% { transform: scale(0); opacity: 0; }
+  50% { transform: scale(1); opacity: 1; }
+}
+.anim-sparkle { animation: sparkle 1.4s steps(4) infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
   }
 }

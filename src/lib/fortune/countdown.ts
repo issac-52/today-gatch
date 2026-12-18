@@ -1,8 +1,8 @@
 /**
  * 카운트다운 상태 계산 (FORTUNE_SPEC §8.2) — 순수 함수
  */
-import { fortuneMinutesToDate } from './fortuneDate'
-import type { Fortune, TimeSlot } from './types'
+import { fortuneMinutesToDate } from './fortuneDate.js'
+import type { Fortune, TimeSlot } from './types.js'
 
 export type CountdownState =
   | { phase: 'before'; minutesLeft: number }

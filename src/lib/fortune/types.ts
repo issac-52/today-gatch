@@ -1,6 +1,15 @@
 export type Verdict = 'GO' | 'SOSO' | 'SKIP'
 
-export type SlotId = 'S1' | 'S2' | 'S3' | 'S4' | 'S5' | 'S6'
+export type LuckCategory = 'total' | 'money' | 'love' | 'work'
+
+export const LUCK_LABELS: Record<LuckCategory, string> = {
+  total: '총운',
+  money: '금전운',
+  love: '애정운',
+  work: '일·공부운',
+}
+
+export type SlotId ='S1' | 'S2' | 'S3' | 'S4' | 'S5' | 'S6'
 
 export interface TimeSlot {
   id: SlotId
@@ -30,6 +39,10 @@ export interface Fortune {
   bestTime: string
   bestScore: number
   verdict: Verdict
+  /** 카테고리별 별점 1~5 (총운은 bestScore에서 파생) */
+  luck: Record<LuckCategory, number>
+  /** 굿 성공 시 시각적 부스트 +% (5~10) */
+  ritualBoost: number
   text: string
   tip: string
   source: 'local' | 'llm'

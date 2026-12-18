@@ -1,4 +1,4 @@
-import { Home } from './pages/Home'
+import { MainScreen } from './pages/MainScreen'
 import { Onboarding } from './pages/Onboarding'
 import { useUserStore } from './store/userStore'
 
@@ -7,7 +7,7 @@ export default function App() {
 
   return (
     <div className="mx-auto min-h-dvh max-w-md">
-      {profile ? <Home profile={profile} /> : <Onboarding />}
+      {profile ? <MainScreen profile={profile} /> : <Onboarding />}
     </div>
   )
 }
